@@ -4,26 +4,27 @@ MIA — AI VOICE CALL  (Gemini + ElevenLabs edition)
 A one-button voice call with Mia, an AI with her own personality,
 shown as an animated robot face with live expressions and lip sync.
 
-Brain: Google Gemini Flash (free tier — fast, smart)
-Voice: ElevenLabs Flash v2.5 (free tier — very natural, ~75ms latency)
+Brain: Google Gemini Flash (free tier), streamed word by word
+Voice: ElevenLabs Flash v2.5 (free tier), streamed sentence by sentence
 
 
 SETUP (5 minutes, one time)
 ---------------------------
-You need two free API keys. No credit card for either.
+You need a free Gemini key. A free ElevenLabs key is optional but gives
+much better voices (without it, your browser's own voice is used).
 
 1. GEMINI KEY
    - Go to  https://aistudio.google.com/apikey
    - Sign in with a Google account, click "Create API key", copy it.
 
-2. ELEVENLABS KEY
+2. ELEVENLABS KEY (optional)
    - Go to  https://elevenlabs.io  and create a free account.
    - Click your profile (bottom left) -> "API Keys" -> create one, copy it.
    - Free tier gives 10,000 credits per month (roughly 10-20 min of
      Mia talking).
 
 3. Open index.html in Chrome or Edge (double-click it, or open your
-   Vercel URL). A setup screen appears — paste both keys and save.
+   Vercel URL). A setup screen appears — paste your key(s) and save.
    Keys are stored only in YOUR browser (localStorage). You can change
    them any time with the gear icon (top right).
 
@@ -32,8 +33,11 @@ HOW TO USE
 ----------
 1. Tap the green call button.
 2. Allow microphone access when asked.
-3. Talk. Mia answers out loud. Tap the red button to hang up.
-No typing anywhere — it's voice only.
+3. Talk. Your words appear on screen, and Mia answers out loud as soon
+   as you pause. Tap the red button to hang up.
+4. To interrupt her, tap the skip button (far right) or her picture.
+   The microphone button mutes you.
+5. Tap the name at the top (or the picture) to choose another character.
 
 
 REQUIREMENTS
@@ -59,9 +63,9 @@ TROUBLESHOOTING
 - Voice suddenly sounds robotic: your monthly ElevenLabs credits ran
   out; the app fell back to your device's built-in voice. Resets
   monthly, or upgrade at elevenlabs.io.
-- Slow or failing answers: Gemini free tier allows ~10 requests per
-  minute; very fast back-and-forth can hit that limit. The app
-  automatically retries with another Flash model.
+- Slow or failing answers: the app starts a second Gemini model if the
+  first is slow, and switches model by itself when one hits its free
+  limit. In settings, "Answers" chooses between Fastest and Smartest.
 - Nothing happens when I talk: check mic permission (padlock icon
   next to the address bar).
 - She keeps hearing herself: use headphones.
@@ -72,9 +76,8 @@ CHANGING THE VOICE (optional)
 The app automatically picks a voice from YOUR ElevenLabs account
 (free accounts can't use shared library voices via the API, so it
 uses the default voices that come with your account). To force a
-specific voice, open the browser console (F12) on the app page:
-  localStorage.setItem('mia_el_voice', 'PASTE_VOICE_ID_HERE')
-then reload. Voice IDs are in the ElevenLabs "My Voices" page.
+specific voice, open settings (gear icon) and paste its Voice ID — it
+is saved per character. Voice IDs are on the ElevenLabs "My Voices" page.
 If that voice isn't allowed on your plan, the app detects it and
 switches to one that is.
 
@@ -82,6 +85,12 @@ SWEDISH MODE / SVENSKA
 ----------------------
 Open the gear icon (top right) and set Language / Språk to Svenska.
 Mia then speaks and understands Swedish, and the app text follows.
+
+INSTALL AS AN APP (optional)
+----------------------------
+On an https address (e.g. Vercel) your browser can install Mia as an app
+("Add to Home screen"). Upload sw.js, manifest.webmanifest and the two
+icon files next to index.html for this. index.html also works alone.
 
 ABOUT THE MIC CHIME ON ANDROID
 ------------------------------
@@ -127,18 +136,19 @@ file without heavy libraries.
 
 TEXT CHAT
 ---------
-Tap the 💬 button (top left, only visible when not in a call) to
+Tap the chat button (top left, only visible when not in a call) to
 open a text chat with Mia. It has its own attach button (images,
 PDF, text files) and the same file/image generation — generated
 things appear right in the chat with a thumbnail/filename and ⬇
-download button. Tap 💬 again to close.
+download button. Tap the chat button again to close.
 
 MEMORY & CONVERSATION LOG
 -------------------------
-Mia now remembers your previous conversations — both voice calls
-and text chats share one memory, stored only in your browser. The
+Each character remembers your previous conversations — voice calls and
+text chats share one memory per character, stored only in your browser. The
 gear menu shows the full conversation log, including everything
 Mia has generated, with working download links (files/images are
-kept in your browser's storage). "Clear log & memory" wipes it all.
+kept in your browser's storage). "Clear log & memory" wipes it for
+the selected character.
 Note: memory is per browser/device, and clearing the browser's
 site data also clears Mia's memory.
