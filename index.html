@@ -43,6 +43,8 @@
   .ico svg{width:22px;height:22px;fill:var(--ink-dim)}
   .ico:hover{background:var(--plate-edge)} .ico:hover svg{fill:var(--ink)}
   body.chatmode #chatBtn svg{fill:var(--glow)}
+  #fsBtn{position:absolute;right:0;top:52px} #fsBtn[hidden], body.chatmode #fsBtn{display:none}
+  #fsBtn .fsout, body.fs #fsBtn .fsin{display:none} body.fs #fsBtn .fsout{display:inline}
   body.oncall #chatBtn{visibility:hidden}
 
   /* ---- text chat panel ---- */
@@ -256,6 +258,7 @@
     <div class="sub">voice call</div>
   </div>
   <button id="gear" class="ico" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.500h-4l-.4 2.500a7.600 7.600 0 0 0-1.700 1l-2.400-1-2 3.400L6.600 11a7.600 7.600 0 0 0 0 2l-2.100 1.600 2 3.400 2.400-1a7.600 7.600 0 0 0 1.700 1l.4 2.500h4l.4-2.500a7.600 7.600 0 0 0 1.700-1l2.400 1 2-3.400zM13 15.500a3.500 3.500 0 1 1 0-7 3.500 3.500 0 0 1 0 7z"/></svg></button>
+  <button id="fsBtn" class="ico" aria-label="Full screen" hidden><svg viewBox="0 0 24 24"><path class="fsin" d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/><path class="fsout" d="M8 4h2v6H4V8h4zM14 4h2v4h4v2h-6zM4 14h6v6H8v-4H4zM14 14h6v2h-4v4h-2z"/></svg></button>
 </header>
 
 <div id="faceWrap">
@@ -527,7 +530,7 @@ Object.assign(I18N.en, {
   netErr:'No connection right now — check your internet and try again.', quotaErr:'Gemini’s free limit is reached for the moment — wait a minute and try again.',
   slowErr:'Gemini did not answer in time — try again.', elQuota:'ElevenLabs credits are used up — using the built-in voice.', elDown:'ElevenLabs is not reachable — using the built-in voice.',
   badGem:'Gemini key rejected — please check it.', badEl:'ElevenLabs key rejected — please check it.', checking:'Checking keys…',
-  chatEmpty:'Say something to {name}.', pick:'Choose who to call', aCall:'Start call', aEnd:'End call', aMute:'Mute microphone', aSkip:'Interrupt and speak', aCam:'Toggle camera eyes', aAttach:'Attach a file', aChat:'Text chat', aSet:'Settings', aClose:'Close', aSend:'Send', change:'Change…',
+  chatEmpty:'Say something to {name}.', pick:'Choose who to call', aCall:'Start call', aEnd:'End call', aMute:'Mute microphone', aSkip:'Interrupt and speak', aCam:'Toggle camera eyes', aAttach:'Attach a file', aChat:'Text chat', aSet:'Settings', aFull:'Full screen', aFullOff:'Exit full screen', aClose:'Close', aSend:'Send', change:'Change…',
   suBrain:'Answers', brFast:'Fastest', brSmart:'Smartest (a little slower)', suElKey:'ElevenLabs API key (optional)'
 });
 Object.assign(I18N.sv, {
@@ -535,7 +538,7 @@ Object.assign(I18N.sv, {
   netErr:'Ingen anslutning just nu — kontrollera internet och försök igen.', quotaErr:'Geminis gratisgräns är nådd för tillfället — vänta en minut och försök igen.',
   slowErr:'Gemini svarade inte i tid — försök igen.', elQuota:'ElevenLabs-krediterna är slut — använder den inbyggda rösten.', elDown:'ElevenLabs går inte att nå — använder den inbyggda rösten.',
   badGem:'Gemini-nyckeln avvisades — kontrollera den.', badEl:'ElevenLabs-nyckeln avvisades — kontrollera den.', checking:'Kontrollerar nycklar…',
-  chatEmpty:'Säg något till {name}.', pick:'Välj vem du vill ringa', aCall:'Ring', aEnd:'Lägg på', aMute:'Stäng av mikrofonen', aSkip:'Avbryt och prata', aCam:'Kameraögon av/på', aAttach:'Bifoga en fil', aChat:'Textchatt', aSet:'Inställningar', aClose:'Stäng', aSend:'Skicka', change:'Byt…',
+  chatEmpty:'Säg något till {name}.', pick:'Välj vem du vill ringa', aCall:'Ring', aEnd:'Lägg på', aMute:'Stäng av mikrofonen', aSkip:'Avbryt och prata', aCam:'Kameraögon av/på', aAttach:'Bifoga en fil', aChat:'Textchatt', aSet:'Inställningar', aFull:'Helskärm', aFullOff:'Avsluta helskärm', aClose:'Stäng', aSend:'Skicka', change:'Byt…',
   suBrain:'Svar', brFast:'Snabbast', brSmart:'Smartast (lite långsammare)', suElKey:'ElevenLabs API-nyckel (valfri)'
 });
 /* Resolve the current language pack with the active persona's name and
@@ -584,7 +587,7 @@ function applyLang(){
   if (!onCall) hintEl.textContent = T().hintIdle;
   const say = { suBrain:'suBrain', optFast:'brFast', optSmart:'brSmart', suElKey:'suElKey', pickTitle:'pick', suChange:'change' };
   for (const id in say) document.getElementById(id).textContent = T()[say[id]];
-  const aria = { chatBtn:'aChat', gear:'aSet', camBtn:'aCam', attachBtn:'aAttach', chatAttachBtn:'aAttach', muteBtn:'aMute', skipBtn:'aSkip', chatSend:'aSend', suClose:'aClose', pickClose:'aClose', callBtn: onCall ? 'aEnd' : 'aCall' };
+  const aria = { chatBtn:'aChat', gear:'aSet', fsBtn: document.body.classList.contains('fs') ? 'aFullOff' : 'aFull', camBtn:'aCam', attachBtn:'aAttach', chatAttachBtn:'aAttach', muteBtn:'aMute', skipBtn:'aSkip', chatSend:'aSend', suClose:'aClose', pickClose:'aClose', callBtn: onCall ? 'aEnd' : 'aCall' };
   for (const id in aria){ const b = document.getElementById(id); b.setAttribute('aria-label', T()[aria[id]]); b.title = T()[aria[id]]; }
   document.documentElement.lang = LANG;
   document.title = p.name + ' — ' + (LANG === 'sv' ? 'Röstsamtal' : 'Voice Call');
@@ -2989,6 +2992,24 @@ document.addEventListener('keydown', (e) => {
   if (!setupEl.classList.contains('hidden')) setupEl.classList.add('hidden');
   else if (!pickerEl.classList.contains('hidden')) closePicker();
   else if (chatOpen) toggleChat();
+});
+
+/* ---------------- full screen ----------------
+   The button only shows where the browser supports it (not on iPhone) and
+   the app isn't already running installed without browser bars. */
+const fsBtn = document.getElementById('fsBtn'), fsRoot = document.documentElement;
+const fsNow = () => document.fullscreenElement || document.webkitFullscreenElement;
+fsBtn.hidden = !(document.fullscreenEnabled || document.webkitFullscreenEnabled) || matchMedia('(display-mode: standalone)').matches;
+fsBtn.addEventListener('click', async () => {
+  try {
+    if (fsNow()) await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else await (fsRoot.requestFullscreen || fsRoot.webkitRequestFullscreen).call(fsRoot);
+  } catch(e){ console.warn('full screen:', e.message); }
+});
+for (const ev of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(ev, () => {
+  document.body.classList.toggle('fs', !!fsNow());
+  const label = fsNow() ? T().aFullOff : T().aFull;
+  fsBtn.setAttribute('aria-label', label); fsBtn.title = label;
 });
 
 /* ---------------- start ---------------- */
